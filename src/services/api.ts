@@ -3,7 +3,7 @@
  * Response schemas are inspected at runtime and normalized tolerantly; nothing
  * is invented when a field is missing.
  */
-const DEFAULT_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "http://127.0.0.1:8000";
+const DEFAULT_URL = (import.meta.env["VITE_API_BASE_URL"] as string | undefined) || "http://127.0.0.1:8000";
 const URL_KEY = "foresales.apiBaseUrl";
 const CHAT_KEY = "foresales.chatPath";
 
@@ -29,7 +29,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T = unknown>(path: string, init?: RequestInit & { timeoutMs?: number }): Promise<T> {
+async function request<T = unknown>(path: string, init?: RequestInit & { timeoutMs?: number | undefined }): Promise<T> {
   const url = `${getApiBaseUrl()}${path}`;
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), init?.timeoutMs ?? 20000);
@@ -61,7 +61,7 @@ export const api = {
   trends: () => request("/sales/trends"),
   forecast: (days: number) => request(`/forecast?days=${days}`, { timeoutMs: 60000 }),
   chat: (question: string, signal?: AbortSignal) =>
-    request(getChatPath(), { method: "POST", body: JSON.stringify({ question, message: question }), timeoutMs: 120000, signal }),
+    request(getChatPath(), { method: "POST", body: JSON.stringify({ question, message: question }), timeoutMs: 120000, signal: signal ?? null }),
 };
 
 /* ---------------- normalization helpers ---------------- */

@@ -45,7 +45,7 @@ function Analytics() {
         <Kpi label="Raw records" icon={Hash} loading={summary.isLoading} value={fmtNum(summary.data?.records ?? null)} hint="Transaction rows (whole dataset)" />
       </div>
 
-      <Panel title="Sales Trend" subtitle={`${agg[0].toUpperCase() + agg.slice(1)} aggregation`}
+      <Panel title="Sales Trend" subtitle={`${agg.charAt(0).toUpperCase() + agg.slice(1)} aggregation`}
         action={<div className="flex flex-wrap items-center gap-2">
           <input type="date" aria-label="From date" value={from} onChange={(e) => setFrom(e.target.value)} className={inputCls} />
           <input type="date" aria-label="To date" value={to} onChange={(e) => setTo(e.target.value)} className={inputCls} />
@@ -66,7 +66,7 @@ function Analytics() {
             ]} />
         )}
       </Panel>
-      {filtered.length > 0 && <p className="text-[11px] text-muted-foreground">Showing {fmtDate(filtered[0].label)} – {fmtDate(filtered.at(-1)!.label)}</p>}
+      {filtered.length > 0 && <p className="text-[11px] text-muted-foreground">Showing {fmtDate(filtered[0]?.label)} – {fmtDate(filtered.at(-1)!.label)}</p>}
     </div>
   );
 }

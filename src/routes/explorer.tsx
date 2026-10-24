@@ -30,7 +30,7 @@ function Explorer() {
     if (src === "summary") return (summary.data?.raw ?? []).map(([k, v]) => ({ field: k, value: typeof v === "object" ? JSON.stringify(v) : v }));
     return findRows(raw).map((r) => (r && typeof r === "object" && !Array.isArray(r) ? (r as Record<string, unknown>) : Array.isArray(r) ? { key: r[0], value: r[1] } : { value: r }));
   }, [q.data, src, summary.data]);
-  const columns = rows.length ? Object.keys(rows[0]) : [];
+  const columns = rows.length ? Object.keys(rows[0] ?? {}) : [];
 
   return (
     <div className="space-y-5">

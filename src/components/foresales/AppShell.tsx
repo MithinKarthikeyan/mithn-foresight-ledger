@@ -23,7 +23,7 @@ export const NAV = [
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
-function SystemStatus({ collapsed }: { collapsed?: boolean }) {
+function SystemStatus({ collapsed }: { collapsed?: boolean | undefined }) {
   const h = useHealth();
   const backend = h.isLoading ? "loading" : h.isSuccess ? "ok" : "down";
   const raw = JSON.stringify(h.data ?? {}).toLowerCase();
@@ -37,7 +37,7 @@ function SystemStatus({ collapsed }: { collapsed?: boolean }) {
   );
 }
 
-function NavList({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
+function NavList({ collapsed, onNavigate }: { collapsed?: boolean | undefined; onNavigate?: (() => void) | undefined }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <nav className="flex flex-col gap-0.5">
@@ -58,7 +58,7 @@ function NavList({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: 
   );
 }
 
-function SidebarBody({ collapsed, onNavigate, onToggle }: { collapsed?: boolean; onNavigate?: () => void; onToggle?: () => void }) {
+function SidebarBody({ collapsed, onNavigate, onToggle }: { collapsed?: boolean | undefined; onNavigate?: (() => void) | undefined; onToggle?: (() => void) | undefined }) {
   return (
     <div className="flex h-full flex-col gap-6 p-4">
       <div className={cn("flex items-center", collapsed ? "justify-center" : "justify-between")}>
