@@ -54,7 +54,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ForeSales — AI Sales Intelligence" },
-      { name: "description", content: "AI-powered sales forecasting and analytics platform by KETU." },
+      { name: "description", content: "AI-powered sales forecasting and analytics platform by MITHN." },
       { name: "theme-color", content: "#08090C" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

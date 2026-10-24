@@ -73,7 +73,7 @@ function SidebarBody({ collapsed, onNavigate, onToggle }: { collapsed?: boolean;
       <div className="flex-1 overflow-y-auto"><NavList collapsed={collapsed} onNavigate={onNavigate} /></div>
       <div className="space-y-3">
         <SystemStatus collapsed={collapsed} />
-        {!collapsed && <div className="text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Built by <span className="text-fire font-semibold">KETU</span></div>}
+        {!collapsed && <div className="text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Built by <span className="text-fire font-semibold">MITHN</span></div>}
       </div>
     </div>
   );
