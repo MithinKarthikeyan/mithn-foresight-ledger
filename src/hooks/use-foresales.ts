@@ -7,7 +7,7 @@ const opts = { retry: 1, staleTime: 60_000, refetchOnWindowFocus: false } as con
 export const useHealth = () =>
   useQuery({ queryKey: ["health"], queryFn: api.health, retry: 0, refetchInterval: 30_000, refetchOnWindowFocus: false });
 export const useSummary = () =>
-  useQuery({ queryKey: ["summary"], queryFn: async () => { const raw = await api.summary(); return { raw, ...toSummary(raw) }; }, ...opts });
+  useQuery({ queryKey: ["summary"], queryFn: async () => { const raw = await api.summary(); return { ...toSummary(raw), rawResponse: raw }; }, ...opts });
 export const useTrends = () =>
   useQuery({ queryKey: ["trends"], queryFn: async () => { const raw = await api.trends(); return { raw, points: toTrend(raw) }; }, ...opts });
 export const useCategories = () =>

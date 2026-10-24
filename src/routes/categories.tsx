@@ -42,8 +42,8 @@ function Categories() {
           <Glass className="relative overflow-hidden p-6 shadow-glow">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-fire opacity-20 blur-3xl" />
             <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-ember"><Crown className="h-3.5 w-3.5" /> Highest revenue category</div>
-            <div className="mt-2 text-3xl font-semibold tracking-tight">{points[0].label}</div>
-            <div className="num mt-1 text-sm text-muted-foreground">{fmtMoney(points[0].value)} · {((points[0].value / total) * 100).toFixed(1)}% of total</div>
+            <div className="mt-2 text-3xl font-semibold tracking-tight">{points[0]!.label}</div>
+            <div className="num mt-1 text-sm text-muted-foreground">{fmtMoney(points[0]!.value)} · {((points[0]!.value / total) * 100).toFixed(1)}% of total</div>
           </Glass>
           <div className="grid gap-4 xl:grid-cols-5">
             <Panel title="Ranked Revenue" className="xl:col-span-3"><CategoryBars data={points} /></Panel>

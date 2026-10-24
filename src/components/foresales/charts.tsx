@@ -34,7 +34,7 @@ export function TrendChart({ data, height = 280, name = "Sales" }: { data: Point
   );
 }
 
-export function ForecastChart({ data, height = 300 }: { data: { label: string; actual?: number; predicted?: number }[]; height?: number }) {
+export function ForecastChart({ data, height = 300 }: { data: { label: string; actual?: number | undefined; predicted?: number | undefined }[]; height?: number }) {
   return (
     <ResponsiveContainer width="100%" height={height}>
       <LineChart data={data} margin={{ left: -10, right: 8, top: 8 }}>
